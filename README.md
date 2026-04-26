@@ -1,0 +1,2 @@
+# 4-DOF-serial-robot
+4 DOF serial robot for screwing. 3D printed, controlled by ESP32 and actuated by 4 servomotors and one DC motor with encoder
