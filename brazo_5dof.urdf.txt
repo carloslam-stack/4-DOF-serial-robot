@@ -1,0 +1,107 @@
+<robot name="brazo_5dof">
+
+
+
+
+
+  <!-- BASE -->
+  <link name="base_link">
+	<visual>
+  	<geometry>
+    	<cylinder radius="0.05" length="0.05"/>
+  	</geometry>
+  	<material name="black">
+  <color rgba="0 0 0 1"/>
+</material>
+	</visual>
+  </link>
+
+  <!-- LINK 1 -->
+  <link name="link_1">
+	<visual>
+  	<geometry>
+    	<box size="0.08 0.08 0.1"/>
+  	</geometry>
+  	<origin xyz="0 0 0.15"/>
+	</visual>
+	<material name="yellow">
+  <color rgba="1 1 0 1"/>
+</material>
+  </link>
+
+  <!-- LINK 2 -->
+  <link name="link_2">
+	<visual>
+  	<geometry>
+    	<box size="0.05 0.05 0.2"/>
+  	</geometry>
+  	<origin xyz="0 0 0.1"/>
+  	<material name="white">
+  <color rgba="1 1 1 1"/>
+</material>
+	</visual>
+  </link>
+
+  <!-- LINK 3 -->
+  <link name="link_3">
+	<visual>
+  	<geometry>
+    	<box size="0.05 0.05 0.2"/>
+  	</geometry>
+  	<origin xyz="0 0 0.1"/>
+  	<material name="purple">
+  <color rgba="1 0.1 1 1"/>
+</material>
+	</visual>
+  </link>
+
+  <!-- LINK 4 -->
+  <link name="link_4">
+	<visual>
+  	<geometry>
+    	<box size="0.05 0.05 0.15"/>
+  	</geometry>
+  	<origin xyz="0 0 0.1"/>
+  	<material name="blue">
+  <color rgba="0 0 1 1"/>
+</material>
+	</visual>
+  </link>
+
+  <!-- JOINT 1 (BASE YAW) -->
+  <joint name="joint_1" type="revolute">
+	<parent link="base_link"/>
+	<child link="link_1"/>
+	<origin xyz="0 0 0"/>
+	<axis xyz="0 0 1"/>
+	<limit lower="-3.14" upper="3.14" effort="1" velocity="1"/>
+  </joint>
+
+  <!-- JOINT 2 (SHOULDER) -->
+  <joint name="joint_2" type="revolute">
+	<parent link="link_1"/>
+	<child link="link_2"/>
+	<origin xyz="0 0 0.2"/>
+	<axis xyz="0 1 0"/>
+	<limit lower="-1.57" upper="1.57" effort="1" velocity="1"/>
+  </joint>
+
+  <!-- JOINT 3 (ELBOW) -->
+  <joint name="joint_3" type="revolute">
+	<parent link="link_2"/>
+	<child link="link_3"/>
+	<origin xyz="0 0 0.2" rpy="0 0.6 0"/>
+	<axis xyz="0 -1 0"/>
+	<limit lower="-1.57" upper="1.57" effort="1" velocity="1"/>
+  </joint>
+
+  <!-- JOINT 4 (WRIST) -->
+  <joint name="joint_4" type="revolute">
+	<parent link="link_3"/>
+	<child link="link_4"/>
+	<origin xyz="0 0 0.2" rpy="0 0.1 0"/>
+	<axis xyz="0 1 0"/>
+	<limit lower="-1.57" upper="1.57" effort="1" velocity="1"/>
+  </joint>
+
+</robot>
